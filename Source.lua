@@ -394,6 +394,17 @@ local function Track(Handle, OnStart, OnMove, OnEnd)
 	end)
 end
 
+do
+	local Env = typeof(getgenv) == "function" and getgenv() or _G
+	local Previous = Env.ZeroLibraryInstance
+	if Previous and Previous ~= Zero and type(Previous.Unload) == "function" then
+		pcall(function()
+			Previous:Unload()
+		end)
+	end
+	Env.ZeroLibraryInstance = Zero
+end
+
 local Gui = Instance.new("ScreenGui")
 Gui.Name = HttpService:GenerateGUID(false)
 Gui.ResetOnSpawn = false
@@ -3829,6 +3840,9 @@ function Zero:Loadscreen(Opt)
 		pcall(syn.protect_gui, Screen)
 	end
 	Screen.Parent = self.Gui.Parent
+	table.insert(self.UnloadHooks, function()
+		Screen:Destroy()
+	end)
 	local Group = New("CanvasGroup", {
 		Size = UDim2.fromScale(1, 1),
 		BackgroundTransparency = 1,
