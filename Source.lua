@@ -3820,6 +3820,9 @@ function Zero:Loadscreen(Opt)
 	Screen.Name = HttpService:GenerateGUID(false)
 	Screen.ResetOnSpawn = false
 	Screen.IgnoreGuiInset = true
+	pcall(function()
+		Screen.ScreenInsets = Enum.ScreenInsets.None
+	end)
 	Screen.DisplayOrder = 1000
 	Screen.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	if typeof(syn) == "table" and syn.protect_gui then
